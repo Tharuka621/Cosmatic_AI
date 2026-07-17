@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core pastels */
+  --color-pink: #ffd6e8;
+  --color-pink-deep: #ff9ec5;
+  --color-yellow: #fff3c4;
+  --color-yellow-deep: #ffe066;
+  --color-orange: #ffd8b8;
+  --color-orange-deep: #ffab73;
+  --color-green: #d9f2e1;
+  --color-green-deep: #9ae6b4;
+
+  /* Neutrals */
+  --color-bg: #fffaf5;
+  --color-surface: #ffffff;
+  --color-text-primary: #2d2a26;
+  --color-text-secondary: #6b6259;
+
+  /* Accent gradient (hero sections, CTAs) */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #ffd6e8 0%,
+    #fff3c4 35%,
+    #ffd8b8 70%,
+    #d9f2e1 100%
+  );
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass-card {
+    @apply rounded-3xl border border-white/40 shadow-soft backdrop-blur-md;
+    background-color: rgba(255, 255, 255, 0.7);
+  }
+}

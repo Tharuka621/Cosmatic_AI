@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Scan {
+  id             String   @id @default(uuid())
+  sessionId      String
+  imagePath      String
+  imageType      String? // "face" | "scalp" | "unclear"
+  resultJson     Json?
+  consentGivenAt DateTime
+  createdAt      DateTime @default(now())
+}
+
+model Concern {
+  id          String                @id @default(uuid())
+  key         String                @unique
+  displayName String
+  category    String // "skin" | "hair"
+  description String?               @db.Text
+  mappings    ConcernTreatmentMap[]
+}
+
+model Treatment {
+  id          String                @id @default(uuid())
+  name        String
+  description String?               @db.Text
+  category    String
+  priceRange  String?
+  imageUrl    String?
+  mappings    ConcernTreatmentMap[]
+}
+
+model ConcernTreatmentMap {
+  id          String    @id @default(uuid())
+  concernId   String
+  treatmentId String
+  priority    Int       @default(1)
+  concern     Concern   @relation(fields: [concernId], references: [id])
+  treatment   Treatment @relation(fields: [treatmentId], references: [id])
+}
